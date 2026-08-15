@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Focus Flow</title>
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+    <header>
+      <h1>Focus Flow</h1>
+      <p class="subtitle">One task. One timer. One clean streak.</p>
+    </header>
+
+    <main>
+      <div class="task-row">
+        <input
+          type="text"
+          id="taskInput"
+          placeholder="What are you focusing on?"
+          maxlength="80"
+          autocomplete="off"
+        />
+      </div>
+
+      <div class="timer-wrap">
+        <svg class="ring" viewBox="0 0 240 240">
+          <circle class="ring-track" cx="120" cy="120" r="108" />
+          <circle class="ring-progress" id="ringProgress" cx="120" cy="120" r="108" />
+        </svg>
+        <div class="timer-center">
+          <div class="time" id="timeDisplay">25:00</div>
+          <div class="mode" id="modeLabel">Focus</div>
+        </div>
+      </div>
+
+      <div class="controls">
+        <button id="startBtn" class="btn primary">Start</button>
+        <button id="pauseBtn" class="btn" disabled>Pause</button>
+        <button id="resetBtn" class="btn">Reset</button>
+      </div>
+
+      <div class="mode-select">
+        <button class="mode-btn active" data-minutes="25" data-mode="Focus">25 min</button>
+        <button class="mode-btn" data-minutes="15" data-mode="Focus">15 min</button>
+        <button class="mode-btn" data-minutes="5" data-mode="Break">5 min break</button>
+      </div>
+
+      <section class="log-section">
+        <div class="log-header">
+          <h2>Today's sessions</h2>
+          <span class="log-count" id="sessionCount">0 completed</span>
+        </div>
+        <ul class="log-list" id="logList">
+          <li class="empty-state">No sessions yet — start your first one above.</li>
+        </ul>
+      </section>
+    </main>
+
+    <footer>
+      <button id="clearLogBtn" class="link-btn">Clear log</button>
+    </footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
